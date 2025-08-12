@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ungkapan Perasaan</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            color: #ff4e50;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .show-btn {
+            background: #ff4e50;
+            color: white;
+        }
+
+        .show-btn:hover {
+            background: #ff1e22;
+        }
+
+        .print-btn {
+            background: #4caf50;
+            color: white;
+        }
+
+        .print-btn:hover {
+            background: #3a923f;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f0;
+            border-radius: 10px;
+            border: 1px solid #ffd6d6;
+            color: #b30000;
+            font-style: italic;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💌 Ungkapkan Perasaanmu 💌</h1>
+    <textarea id="message" placeholder="Tulis ungkapan perasaanmu di sini..."></textarea>
+    
+    <div class="buttons">
+        <button class="show-btn" onclick="showMessage()">Tampilkan Ungkapan</button>
+        <button class="print-btn" onclick="printMessage()">Cetak Ungkapan</button>
+    </div>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+    function showMessage() {
+        let message = document.getElementById("message").value.trim();
+        let output = document.getElementById("output");
+
+        if(message === "") {
+            alert("Harap tulis ungkapan perasaan terlebih dahulu! ❤️");
+            return;
+        }
+
+        output.innerHTML = "“" + message + "”";
+        output.style.display = "block";
+    }
+
+    function printMessage() {
+        let message = document.getElementById("message").value.trim();
+        if(message === "") {
+            alert("Tidak ada yang bisa dicetak. Tulis dulu ungkapannya! 😊");
+            return;
+        }
+
+        let printWindow = window.open('', '', 'width=500,height=500');
+        printWindow.document.write(`
+            <html>
+            <head>
+                <title>Cetak Ungkapan</title>
+                <style>
+                    body {
+                        font-family: 'Poppins', sans-serif;
+                        text-align: center;
+                        padding: 50px;
+                        background: #fff0f0;
+                        color: #b30000;
+                    }
+                    h2 {
+                        margin-bottom: 40px;
+                        color: #ff4e50;
+                    }
+                    p {
+                        font-size: 20px;
+                        font-style: italic;
+                    }
+                </style>
+            </head>
+            <body>
+                <h2>💌 Ungkapan Perasaan 💌</h2>
+                <p>“${message}”</p>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+        printWindow.print();
+    }
+</script>
+
+</body>
+</html>
